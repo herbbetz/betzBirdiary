@@ -14,6 +14,7 @@ When weight data is received:
 import os
 import subprocess
 import sys
+import signal # else `finally` not executed on SIGTERM
 from datetime import datetime
 import time
 import json
@@ -481,12 +482,15 @@ def readBalance(bQ, stop_event):
         except Exception as e:
             ms.log(f"Exception in readBalance: {e}")
 
+def exitOnSignal(signum, frame):
+    sys.exit(0)
+
 def cleanAndExit(child):
     if child.is_alive():
         child.terminate()
         child.join()
     ms.log(f"{sys.argv[0]} exiting {datetime.now()}")
-    sys.exit(0)
+    sys.exit(0) # for Ctrl+C to not output a traceback
     # picam.close() is handled by the 'with' block
 
 def size16x9(height): # exact 16:9 size near the old height; width a multiple of 32, so the height stays even
@@ -572,6 +576,7 @@ def main():
 
         sleepTime = 1.0
         oldimg = []
+        signal.signal(signal.SIGTERM, exitOnSignal)
 
         try:
             while True:
@@ -627,6 +632,7 @@ def main():
         except Exception as e:
             ms.log(f"Exception in main loop: {e}")
         finally:
+            signal.signal(signal.SIGTERM, signal.SIG_IGN) # don't interrupt saving by another SIGTERM while cleaning up
             if focus > -1:
                 update_config_json({"focus": focus})
             cleanAndExit(child1)
