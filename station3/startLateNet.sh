@@ -1,6 +1,8 @@
 #!/bin/bash
 # these scripts start after all other systemd services have started, but before the user logs in (ssh or GUI)
+# started by /etc/systemd/system/startLateBird.service
 APPDIR="/home/pi/station3"
+export PYTHONPATH="$APPDIR" # systemd does not provide it; needed for sharedBird, configBird3
 PYTHON="/usr/bin/python3"
 LOGFILE="$APPDIR/ramdisk/startup.log" # "/dev/null"
 log() {
@@ -42,11 +44,11 @@ sleep 1
 elapsed "getStats.sh +sleep 1"
 STATIONSDIR="$APPDIR/stations"
 cd "$STATIONSDIR" || { log "$STATIONSDIR missing"; exit 1; } # avoids output into wrong path
-$PYTHON "$STATIONSDIR/stations.py" > /dev/null 2>&1
+$PYTHON "$STATIONSDIR/stations.py" >> "$LOGFILE" 2>&1
 sleep 1
 elapsed "stations.py +sleep 1"
-$PYTHON "$STATIONSDIR/vk_lastmonth_pag.py" > /dev/null 2>&1
-cd "$APPDIR"
+$PYTHON "$STATIONSDIR/vk_lastmonth_pag.py" >> "$LOGFILE" 2>&1
+cd "$APPDIR" || { log "$APPDIR missing"; exit 1; }
 elapsed "vk_lastmonth_pag.py -> last task, all done"
 log "$0 ended at $(date)"
 exit # status reflects last cmds success

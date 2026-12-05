@@ -30,6 +30,12 @@ def log_debug(msg):
     if DEBUG:
         print(msg)
 
+errors = []  # collected for the HTML report
+def report_error(msg):
+    """Print an error and remember it for the HTML report."""
+    print(f"[ERROR] {msg}")
+    errors.append(msg)
+
 def load_optimized_stations():
     stations_json_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "stations.json")
     
@@ -41,6 +47,7 @@ def load_optimized_stations():
     else:
         print("[WARNING] Local cache missing. Falling back to live API download...")
         response = requests.get(STATION_API, timeout=20)
+        response.raise_for_status()
         return response.json()
 
 def get_data():
@@ -62,6 +69,11 @@ def get_data():
             
             total_stations = len(stations)
             log_debug(f"[DEBUG] Discovered {total_stations} total stations. Beginning parsing pass...")
+
+            # staleness check: newest activity in the station list
+            newest_date = max(((station.get("lastMovement") or {}).get("start_date", "") for station in stations), default="")
+            if newest_date[:7] < TARGET_MONTH:
+                report_error(f"No station active since {TARGET_MONTH}. stations.json is probably outdated (newest lastMovement: {newest_date or 'none'}).")
 
             # 2. Filter stations
             results = []
@@ -96,7 +108,7 @@ def get_data():
                             movements = mov_response.json()
                             
                             if not isinstance(movements, list):
-                                print(f" -> [WARN] Expected array list structure payload for '{station_name}', skipping.")
+                                report_error(f"Expected a movement list for '{station_name}', skipped.")
                                 continue
                                 
                             cnt_move = 0
@@ -125,9 +137,9 @@ def get_data():
                                     "cnt_validated": cnt_validated
                                 })
                         else:
-                            print(f" -> [ERROR] Non-200 endpoint response received for '{station_name}' (Status: {mov_response.status_code})")
+                            report_error(f"Status {mov_response.status_code} for station '{station_name}'")
                     except Exception as e:
-                        print(f" -> [EXCEPTION] Network layer error handling station '{station_name}': {e}")
+                        report_error(f"Network error for station '{station_name}': {e}")
                 else:
                     log_debug(f" -> [SKIP] Active date signature '{start_date}' outside matching parameters.")
 
@@ -136,7 +148,7 @@ def get_data():
             return results
 
         except Exception as e:
-            print(f"[CRITICAL ERROR] Failed to initialize root compilation routine: {e}")
+            report_error(f"Compilation failed: {type(e).__name__}: {e}")
             return []
 
 def generate_html(data):
@@ -151,34 +163,32 @@ def generate_html(data):
 <link rel="stylesheet" href="/birdmd.css">
 </head>
 <body>
+<h2>Videoking of last month {TARGET_MONTH}</h2>
 """
-    html_content += f"""<h2>Videoking of last month {TARGET_MONTH}</h2>
-<table>
-    <tr><th>Rank</th><th>Station</th><th>Videos</th><th>Validated</th></tr>
-"""
-    rank = 0
-    for entry in data:
-        rank += 1
-        # Use fallback map logic if locations are missing from lean JSON cache data layouts
-        lat, lng = entry.get('lat'), entry.get('lng')
-        if lat is not None and lng is not None: # lat or lng can be 0 (Equator/Prime Meridian)
-            map_link = f"https://www.google.com/maps/place/{lat},{lng}/@{lat},{lng},7.5z"
-        else:
-            map_link = "#"
-
-        validated = entry['cnt_validated']
-        if validated > 0:
-            rb_layouter = f"/stations/rb_report.html?selectkey={entry['name']}&selectvalue={entry['station_id']}"
-            rbird_link = f'<a href="{rb_layouter}" target="_blank">{validated}</a>'
-        else:
+    if data:
+        html_content += "<table>\n<tr><th>Rank</th><th>Station</th><th>Videos</th><th>Validated</th></tr>\n"
+        for rank, entry in enumerate(data, start=1):
+            # Use fallback map logic if locations are missing from lean JSON cache data layouts
+            lat, lng = entry.get('lat'), entry.get('lng')
+            if lat is not None and lng is not None: # lat or lng can be 0 (Equator/Prime Meridian)
+                map_link = f"https://www.google.com/maps/place/{lat},{lng}/@{lat},{lng},7.5z"
+            else:
+                map_link = "#"
+            validated = entry['cnt_validated']
             rbird_link = "0"
-        html_content += f"""<tr>
-        <td>{rank}</td><td><a href="{map_link}" target="_blank">{entry['name']}</a></td>
-        <td>{entry['cnt_move']}</td>
-        <td>{rbird_link}</td>
-        </tr>
-        """
-    html_content += '</table><div><a href="/config3.html" class="button">back</a></div></body></html>'
+            if validated > 0:
+                rb_layouter = f"/stations/rb_report.html?selectkey={entry['name']}&selectvalue={entry['station_id']}"
+                rbird_link = f'<a href="{rb_layouter}" target="_blank">{validated}</a>'
+            html_content += f'<tr><td>{rank}</td><td><a href="{map_link}" target="_blank">{entry["name"]}</a></td><td>{entry["cnt_move"]}</td><td>{rbird_link}</td></tr>\n'
+        html_content += "</table>\n"
+    elif not errors:
+        errors.append(f"No videos found for {TARGET_MONTH}. Check whether stations.json is current.")
+    if errors:
+        # manual HTML escaping; "&" must be replaced first
+        error_items = "".join(f"<li>{str(msg).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')}</li>" for msg in errors)
+        # retry link: flaskBird3.py deletes this report so it gets rebuilt
+        html_content += f'<h3>Errors</h3><ul>{error_items}</ul><div><a href="/videoking?retry=1" class="button">retry</a></div>\n'
+    html_content += '<div><a href="/config3.html" class="button">back</a></div></body></html>'
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(html_content)
     print(f"[STATUS] Successfully wrote report structure to disk output -> {OUTPUT_FILE}")
@@ -194,10 +204,7 @@ if __name__ == "__main__":
         f.unlink()
 
     start_time = time.time()
-    aggregated_data = get_data()
-    if aggregated_data:
-        generate_html(aggregated_data)
-    else:
-        print(f"[STATUS] No video tracking events discovered inside target parameter window for {TARGET_MONTH}.")
+    # always write the report (table and/or errors), else flask waits forever
+    generate_html(get_data())
         
     print(f"[TIMING SUMMARY] Script completed generation run sequence in {time.time() - start_time:.2f} total seconds.")

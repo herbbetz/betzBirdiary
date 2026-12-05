@@ -489,6 +489,10 @@ def monthlyking():
     
     STATIONS_DIR = os.path.join(BASE_DIR, "stations")
     OUT_PATH = os.path.join(STATIONS_DIR, OUTPUT_FILE)
+    # retry button in `vk{TARGET_MONTH}.html`, if this ended up being an error page. It will call this endpoint with ?retry=1 to force a rebuild of the report.
+    # retry: discard the old report so it gets rebuilt
+    if request.args.get("retry") and os.path.exists(OUT_PATH):
+        os.remove(OUT_PATH)
     
     # print(f"\n[FLASK DEBUG] Checking for VideoKing report...")
     # print(f"[FLASK DEBUG] Expected Path: {OUT_PATH}")
