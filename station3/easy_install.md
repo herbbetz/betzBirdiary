@@ -10,6 +10,16 @@
 
 - Menü des eigenen Routers öffnen, Netzwerkkabel in den Raspi einstecken & booten, seine IP im Routernetzwerk suchen und mit `ssh pi@<IP>` einloggen (Login PW: bird24, Root PW: bird24root). `ping <IP>` sollte erfolgreich sein. **Achtung:** das LAN-Kabel schon vor dem Booten des Raspberry einstecken.
 
+- Versionen seit Ende Dez.2026 beinhalten auch eine WLAN Client Connection, die sich mit dem Smartphone verbindet, wenn dieses vor dem Booten von `betzbirdiary` folgenden Hotspot aktiviert hat: `birdphone, PW: 24242424`.  Vor Aktivierung des Hotspot am Phone WLAN aus und Mobilfunk ein zwecks Connection ins Internet (Tethering). `betzbirdiary` ist dann nur mit dem Phone verbunden, teste im Chrome des Smartphones `rpibird:8080`.
+
+```
+konfiguriert wurde dies mit:
+- Anlage von WLAN birdphone im Desktop
+- Terminal: nmcli --fields NAME,DEVICE,UUID,AUTOCONNECT,AUTOCONNECT-PRIORITY connection show
+- sudo nmcli connection modify "birdphone" connection.autoconnect yes connection.autoconnect-priority 10
+- ip route show default
+```
+
 - Sollte weder der `RPi Imager` noch das `LAN Kabel` noch ein im Smartphone auffindbarer `WiFi Access Point namens bird-ap210 (PW: bird24root)` einen SSH-Zugang liefern, kann man die SD-Karte mittels Kartenleser auch an einen Ubuntu Laptop anschließen und vor dem Hochfahren in `/media/<user>/rootfs/etc/NetworkManager/system-connections/` eine eigene `wifi.nmconnections` kopieren. Und wenn alle Stricke reißen, hat man ja auch noch Zugang über USB-Keyboard und HDMI-Monitor.
 
 - Das Heimnetz-WLAN aktivieren am besten über die Desktop Icons (s.o.) oder alternativ:
