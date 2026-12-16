@@ -1,4 +1,4 @@
-<!--keywords[Installation_kurz,README]-->
+<!--keywords[Installation_kurz,HDMI,Hotspot,LAN,WLAN]-->
 
 ## Installation Kurzfassung
 
@@ -15,9 +15,13 @@
 ```
 konfiguriert wurde dies mit:
 - Anlage von WLAN birdphone im Desktop
-- Terminal: nmcli --fields NAME,DEVICE,UUID,AUTOCONNECT,AUTOCONNECT-PRIORITY connection show
-- sudo nmcli connection modify "birdphone" connection.autoconnect yes connection.autoconnect-priority 10
-- ip route show default
+- RPi Terminal (Client):
+    nmcli --fields NAME,DEVICE,UUID,AUTOCONNECT,AUTOCONNECT-PRIORITY connection show
+    sudo nmcli connection modify "birdphone" connection.autoconnect yes connection.autoconnect-priority 10
+    sudo nmcli connection modify id birdphone 802-11-wireless-security.psk "24242424"
+    ip route show default (oder: ifconfig)
+- im Hotspot (Host):
+    iw dev wlan0 station dump (bzw. wlp3s0 im Ubuntu Laptop)
 ```
 
 - Sollte weder der `RPi Imager` noch das `LAN Kabel` noch ein im Smartphone auffindbarer `WiFi Access Point namens bird-ap210 (PW: bird24root)` einen SSH-Zugang liefern, kann man die SD-Karte mittels Kartenleser auch an einen Ubuntu Laptop anschließen und vor dem Hochfahren in `/media/<user>/rootfs/etc/NetworkManager/system-connections/` eine eigene `wifi.nmconnections` kopieren. Und wenn alle Stricke reißen, hat man ja auch noch Zugang über USB-Keyboard und HDMI-Monitor.
