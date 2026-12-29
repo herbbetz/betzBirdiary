@@ -1,0 +1,452 @@
+
+samples : 13772
+first   : 16:27:02
+last    : 11:49:05
+
+Configuration
+-------------
+weight threshold : 8.00 g
+threshold off    : 5.60 g
+weight limit     : 300 g
+hxScale          : 521.0
+startup offset   : 166979
+startup note     : STARTUP_ZERO spread=16390 < 78351.0
+CAMERA_DELAY     : 0.00 s
+
+Baseline statistics
+-------------------
+startup offset : 166979
+minimum offset : 162902
+maximum offset : 181879
+offset range   : 18977
+idle mean      : 176855
+
+Baseline maintenance
+--------------------
+baseline resets : none
+
+Oversize events
+----------------
+none
+
+Visit statistics
+----------------
+hx triggers      : 51
+completed visits : 51
+oversize         : 0
+
+Visit durations
+----------------
+minimum : 2.21 s
+maximum : 193.12 s
+mean    : 20.13 s
+
+Camera events
+-------------
+FIFO events (all)       : 48
+matched FIFO events     : 0
+unrelated FIFO events   : 48
+followed by recording   : 43
+other cam_SND_MV_*      : 2
+blocked by CLR_Q        : 3
+blocked by STDBY        : 3
+
+Idle statistics
+----------------
+mean weight   : 0.09 g
+minimum       : -22.30 g
+maximum       : 18.45 g
+peak-to-peak   : 40.75 g
+
+Warnings
+--------
+IDLE outside threshold_off started at 08:31:42 duration=5.1s max=10.59 g.
+IDLE outside threshold_off started at 11:19:42 duration=6.0s max=12.86 g.
+IDLE outside threshold_off started at 11:23:43 duration=5.9s max=15.10 g.
+
+Offset discontinuities (threshold: 3.0 g)
+--------------------
+08:01:39 jump=-17.79 g state=IDLE
+08:06:30 jump=-4.02 g state=IDLE
+08:06:34 jump=+6.23 g state=IDLE
+08:06:40 jump=-4.30 g state=IDLE
+08:06:55 jump=-4.00 g state=IDLE
+08:07:00 jump=+3.52 g state=IDLE
+08:07:08 jump=-3.03 g state=IDLE
+08:07:35 jump=+6.01 g state=IDLE
+08:07:38 jump=+3.39 g state=IDLE
+08:07:42 jump=+3.15 g state=IDLE
+08:08:06 jump=-5.32 g state=IDLE
+08:08:08 jump=+3.16 g state=IDLE
+08:08:14 jump=+3.61 g state=IDLE
+08:08:22 jump=-3.04 g state=IDLE
+08:08:23 jump=-3.26 g state=IDLE
+08:08:27 jump=+3.74 g state=IDLE
+08:08:35 jump=-7.31 g state=IDLE
+08:08:42 jump=+3.96 g state=IDLE
+08:08:52 jump=-14.38 g state=IDLE
+08:08:55 jump=+4.38 g state=IDLE
+08:08:58 jump=+4.35 g state=IDLE
+08:09:26 jump=-7.74 g state=IDLE
+08:09:32 jump=+5.78 g state=IDLE
+08:09:48 jump=-3.40 g state=IDLE
+08:10:14 jump=-17.91 g state=IDLE
+08:10:39 jump=+5.38 g state=IDLE
+08:10:49 jump=-6.52 g state=IDLE
+08:11:11 jump=+4.62 g state=IDLE
+08:11:13 jump=-5.05 g state=IDLE
+08:11:17 jump=+4.98 g state=IDLE
+08:12:49 jump=+3.43 g state=IDLE
+08:13:10 jump=-4.86 g state=IDLE
+08:13:14 jump=+3.54 g state=IDLE
+08:14:36 jump=+5.99 g state=IDLE
+08:16:45 jump=+3.07 g state=IDLE
+08:19:00 jump=+3.74 g state=IDLE
+08:19:36 jump=-3.44 g state=IDLE
+08:19:48 jump=-3.09 g state=IDLE
+08:20:00 jump=-3.20 g state=IDLE
+08:20:12 jump=-3.17 g state=IDLE
+08:20:43 jump=+4.28 g state=IDLE
+08:21:06 jump=+3.57 g state=IDLE
+08:21:41 jump=+6.62 g state=IDLE
+08:21:48 jump=-9.65 g state=IDLE
+08:22:53 jump=-3.35 g state=IDLE
+08:25:26 jump=-3.86 g state=IDLE
+08:25:29 jump=+3.54 g state=IDLE
+08:26:24 jump=+7.98 g state=IDLE
+08:28:59 jump=-3.13 g state=IDLE
+08:29:07 jump=+3.55 g state=IDLE
+08:29:17 jump=-5.28 g state=IDLE
+08:29:38 jump=+3.40 g state=IDLE
+08:30:00 jump=+9.08 g state=IDLE
+08:30:15 jump=+9.27 g state=IDLE
+08:30:18 jump=-4.06 g state=IDLE
+08:31:45 jump=-8.84 g state=IDLE
+08:31:47 jump=+5.95 g state=IDLE
+08:31:48 jump=+3.44 g state=IDLE
+08:32:30 jump=+6.32 g state=IDLE
+08:32:44 jump=+3.43 g state=IDLE
+08:32:52 jump=-3.14 g state=IDLE
+08:33:20 jump=-4.92 g state=IDLE
+08:33:22 jump=+3.57 g state=IDLE
+08:33:25 jump=-8.14 g state=IDLE
+08:33:27 jump=+3.56 g state=IDLE
+08:33:38 jump=-4.24 g state=IDLE
+08:34:26 jump=-3.90 g state=IDLE
+08:34:54 jump=+3.33 g state=IDLE
+08:35:14 jump=+4.35 g state=IDLE
+08:36:03 jump=-3.74 g state=IDLE
+08:36:35 jump=+3.53 g state=IDLE
+08:36:38 jump=-6.26 g state=IDLE
+08:40:25 jump=+7.40 g state=IDLE
+08:40:55 jump=-3.35 g state=IDLE
+08:41:26 jump=-4.12 g state=IDLE
+08:41:36 jump=+3.24 g state=IDLE
+08:41:42 jump=-4.08 g state=IDLE
+08:41:56 jump=+8.66 g state=IDLE
+08:42:57 jump=-4.51 g state=IDLE
+08:43:05 jump=-4.12 g state=IDLE
+08:43:49 jump=+9.10 g state=IDLE
+08:43:52 jump=-4.91 g state=IDLE
+08:44:02 jump=-3.68 g state=IDLE
+08:44:07 jump=+4.88 g state=IDLE
+08:46:22 jump=+3.14 g state=IDLE
+08:46:25 jump=-6.23 g state=IDLE
+08:47:48 jump=+4.11 g state=IDLE
+08:48:10 jump=+4.29 g state=IDLE
+08:48:44 jump=+3.33 g state=IDLE
+08:49:22 jump=+3.08 g state=IDLE
+08:50:49 jump=-3.44 g state=IDLE
+08:51:12 jump=-3.92 g state=IDLE
+08:51:20 jump=-3.36 g state=IDLE
+08:51:24 jump=+7.48 g state=IDLE
+08:51:28 jump=+3.05 g state=IDLE
+08:51:56 jump=-3.03 g state=IDLE
+08:52:36 jump=+3.31 g state=IDLE
+08:52:47 jump=-3.07 g state=IDLE
+08:52:58 jump=+3.59 g state=IDLE
+08:53:03 jump=-3.08 g state=IDLE
+08:53:11 jump=+3.68 g state=IDLE
+08:53:23 jump=-3.36 g state=IDLE
+08:53:24 jump=-3.10 g state=IDLE
+08:53:27 jump=+3.11 g state=IDLE
+08:54:17 jump=-3.88 g state=IDLE
+08:54:36 jump=-3.99 g state=IDLE
+08:56:44 jump=-3.01 g state=IDLE
+08:57:12 jump=+5.39 g state=IDLE
+08:57:35 jump=+3.11 g state=IDLE
+08:58:13 jump=+3.30 g state=IDLE
+08:58:36 jump=-8.79 g state=IDLE
+08:59:30 jump=-4.69 g state=IDLE
+08:59:40 jump=+10.56 g state=IDLE
+08:59:42 jump=-4.00 g state=IDLE
+08:59:48 jump=-3.42 g state=IDLE
+09:00:02 jump=-4.12 g state=IDLE
+09:00:52 jump=+4.77 g state=IDLE
+09:01:06 jump=+4.04 g state=IDLE
+09:01:11 jump=-5.72 g state=IDLE
+09:02:03 jump=+3.76 g state=IDLE
+09:03:04 jump=-3.87 g state=IDLE
+09:03:16 jump=+4.58 g state=IDLE
+09:03:33 jump=+4.21 g state=IDLE
+09:04:19 jump=-3.08 g state=IDLE
+09:04:22 jump=+6.71 g state=IDLE
+09:04:24 jump=-4.56 g state=IDLE
+09:04:32 jump=-3.00 g state=IDLE
+09:04:54 jump=+4.69 g state=IDLE
+09:05:26 jump=+3.21 g state=IDLE
+09:06:05 jump=+5.82 g state=IDLE
+09:06:24 jump=+4.74 g state=IDLE
+09:06:32 jump=-4.55 g state=IDLE
+09:06:50 jump=+5.33 g state=IDLE
+09:06:55 jump=-6.96 g state=IDLE
+09:07:06 jump=+11.14 g state=IDLE
+09:07:22 jump=-11.71 g state=IDLE
+09:07:27 jump=-9.74 g state=IDLE
+09:07:32 jump=+3.32 g state=IDLE
+09:08:04 jump=-3.58 g state=IDLE
+09:08:17 jump=+5.91 g state=IDLE
+09:08:52 jump=+3.66 g state=IDLE
+09:09:28 jump=+3.54 g state=IDLE
+09:09:59 jump=+3.12 g state=IDLE
+09:10:21 jump=-3.31 g state=IDLE
+09:12:52 jump=-4.12 g state=IDLE
+09:12:55 jump=+3.95 g state=IDLE
+09:13:11 jump=+3.09 g state=IDLE
+09:13:21 jump=+3.12 g state=IDLE
+09:17:00 jump=+5.22 g state=IDLE
+09:17:07 jump=+3.69 g state=IDLE
+09:17:16 jump=+4.42 g state=IDLE
+09:17:19 jump=-7.06 g state=IDLE
+09:18:31 jump=+4.74 g state=IDLE
+09:18:47 jump=-6.03 g state=IDLE
+09:19:28 jump=-3.65 g state=IDLE
+09:19:58 jump=-3.37 g state=IDLE
+09:21:37 jump=-7.13 g state=IDLE
+09:21:53 jump=+5.46 g state=IDLE
+09:21:58 jump=-6.10 g state=IDLE
+09:22:07 jump=+4.08 g state=IDLE
+09:22:11 jump=-3.17 g state=IDLE
+09:22:26 jump=-3.86 g state=IDLE
+09:25:36 jump=-3.61 g state=IDLE
+09:32:29 jump=-4.15 g state=IDLE
+09:42:16 jump=-3.54 g state=IDLE
+09:42:20 jump=+4.65 g state=IDLE
+09:43:40 jump=+4.39 g state=IDLE
+09:43:48 jump=-3.93 g state=IDLE
+09:48:24 jump=+8.90 g state=IDLE
+09:48:35 jump=-11.39 g state=IDLE
+09:58:43 jump=-3.41 g state=IDLE
+09:59:40 jump=+6.75 g state=IDLE
+10:01:42 jump=+6.43 g state=IDLE
+10:02:03 jump=+11.99 g state=IDLE
+10:02:09 jump=-10.39 g state=IDLE
+10:02:57 jump=+4.34 g state=IDLE
+10:03:31 jump=-3.86 g state=IDLE
+10:04:16 jump=+3.37 g state=IDLE
+10:08:30 jump=-6.03 g state=IDLE
+10:09:00 jump=+3.26 g state=IDLE
+10:09:08 jump=+4.48 g state=IDLE
+10:12:25 jump=-3.55 g state=IDLE
+10:12:41 jump=+3.82 g state=IDLE
+10:13:42 jump=-3.07 g state=IDLE
+10:14:12 jump=+9.04 g state=IDLE
+10:14:15 jump=-3.27 g state=IDLE
+10:14:22 jump=-3.66 g state=IDLE
+10:14:52 jump=+3.52 g state=IDLE
+10:14:58 jump=+3.11 g state=IDLE
+10:15:33 jump=-3.55 g state=IDLE
+10:15:54 jump=+5.07 g state=IDLE
+10:16:31 jump=+4.79 g state=IDLE
+10:17:13 jump=+3.67 g state=IDLE
+10:17:57 jump=+13.21 g state=IDLE
+10:18:05 jump=-16.01 g state=IDLE
+10:18:09 jump=+10.03 g state=IDLE
+10:18:12 jump=-7.71 g state=IDLE
+10:18:27 jump=-4.12 g state=IDLE
+10:18:34 jump=-5.27 g state=IDLE
+10:18:39 jump=-3.08 g state=IDLE
+10:19:41 jump=-3.17 g state=IDLE
+10:20:08 jump=+4.25 g state=IDLE
+10:20:32 jump=-3.23 g state=IDLE
+10:21:06 jump=+8.36 g state=IDLE
+10:21:08 jump=-3.01 g state=IDLE
+10:22:35 jump=-5.39 g state=IDLE
+10:22:49 jump=-3.46 g state=IDLE
+10:23:13 jump=+3.32 g state=IDLE
+10:24:14 jump=+3.61 g state=IDLE
+10:25:10 jump=+3.59 g state=IDLE
+10:25:59 jump=+3.45 g state=IDLE
+10:26:05 jump=-3.36 g state=IDLE
+10:26:49 jump=+4.55 g state=IDLE
+10:26:51 jump=-3.76 g state=IDLE
+10:27:11 jump=+4.08 g state=IDLE
+10:27:14 jump=-5.52 g state=IDLE
+10:29:55 jump=+3.08 g state=IDLE
+10:30:47 jump=+5.85 g state=IDLE
+10:30:57 jump=-5.28 g state=IDLE
+10:31:31 jump=+5.38 g state=IDLE
+10:33:00 jump=+5.47 g state=IDLE
+10:33:08 jump=-4.58 g state=IDLE
+10:35:58 jump=-4.45 g state=IDLE
+10:36:21 jump=-3.02 g state=IDLE
+10:36:46 jump=+9.13 g state=IDLE
+10:36:49 jump=-3.15 g state=IDLE
+10:36:53 jump=-4.94 g state=IDLE
+10:36:58 jump=+3.62 g state=IDLE
+10:37:28 jump=+3.70 g state=IDLE
+10:37:52 jump=+7.37 g state=IDLE
+10:37:55 jump=-3.92 g state=IDLE
+10:39:01 jump=+3.33 g state=IDLE
+10:39:12 jump=+7.04 g state=IDLE
+10:39:50 jump=+12.50 g state=IDLE
+10:39:54 jump=-13.15 g state=IDLE
+10:42:21 jump=-3.37 g state=IDLE
+10:42:26 jump=+4.23 g state=IDLE
+10:42:29 jump=-3.07 g state=IDLE
+10:43:48 jump=+3.04 g state=IDLE
+10:43:53 jump=-4.52 g state=IDLE
+10:43:54 jump=-3.19 g state=IDLE
+10:44:04 jump=+4.35 g state=IDLE
+10:44:13 jump=-3.68 g state=IDLE
+10:44:18 jump=+9.05 g state=IDLE
+10:44:23 jump=+6.88 g state=IDLE
+10:44:28 jump=-4.97 g state=IDLE
+10:44:29 jump=-3.19 g state=IDLE
+10:44:39 jump=+8.84 g state=IDLE
+10:46:39 jump=+3.14 g state=IDLE
+10:46:43 jump=-5.65 g state=IDLE
+10:48:59 jump=+7.39 g state=IDLE
+10:49:05 jump=-3.09 g state=IDLE
+10:49:23 jump=-6.77 g state=IDLE
+10:50:00 jump=+3.76 g state=IDLE
+10:50:14 jump=-6.29 g state=IDLE
+10:50:55 jump=+9.64 g state=IDLE
+10:50:59 jump=-3.46 g state=IDLE
+10:51:02 jump=-4.70 g state=IDLE
+10:51:09 jump=+3.40 g state=IDLE
+10:51:44 jump=-5.07 g state=IDLE
+10:51:47 jump=+4.79 g state=IDLE
+10:51:58 jump=-6.41 g state=IDLE
+10:52:01 jump=+8.78 g state=IDLE
+10:52:21 jump=+4.64 g state=IDLE
+10:52:50 jump=-3.10 g state=IDLE
+10:53:08 jump=+6.52 g state=IDLE
+10:53:16 jump=-8.84 g state=IDLE
+10:54:05 jump=+7.68 g state=IDLE
+10:54:07 jump=-3.75 g state=IDLE
+10:55:04 jump=-11.93 g state=IDLE
+10:55:49 jump=-3.28 g state=IDLE
+11:02:42 jump=+9.72 g state=IDLE
+11:02:45 jump=+6.29 g state=IDLE
+11:02:48 jump=-12.71 g state=IDLE
+11:03:11 jump=-5.36 g state=IDLE
+11:03:17 jump=+3.96 g state=IDLE
+11:03:23 jump=-3.96 g state=IDLE
+11:03:28 jump=+3.08 g state=IDLE
+11:03:36 jump=+3.07 g state=IDLE
+11:03:37 jump=+3.55 g state=IDLE
+11:03:43 jump=-14.23 g state=IDLE
+11:03:59 jump=-5.93 g state=IDLE
+11:04:48 jump=+5.32 g state=IDLE
+11:05:08 jump=+7.54 g state=IDLE
+11:05:11 jump=-5.42 g state=IDLE
+11:05:22 jump=+4.17 g state=IDLE
+11:05:23 jump=+3.45 g state=IDLE
+11:05:27 jump=-7.13 g state=IDLE
+11:05:39 jump=+12.27 g state=IDLE
+11:05:44 jump=-3.59 g state=IDLE
+11:05:47 jump=+6.89 g state=IDLE
+11:05:54 jump=-9.45 g state=IDLE
+11:05:57 jump=-3.72 g state=IDLE
+11:06:13 jump=+4.52 g state=IDLE
+11:06:37 jump=-4.24 g state=IDLE
+11:09:28 jump=+3.52 g state=IDLE
+11:09:39 jump=+3.37 g state=IDLE
+11:09:48 jump=-7.33 g state=IDLE
+11:10:09 jump=+3.87 g state=IDLE
+11:10:18 jump=-9.24 g state=IDLE
+11:10:32 jump=-3.22 g state=IDLE
+11:10:56 jump=-5.25 g state=IDLE
+11:11:00 jump=+3.98 g state=IDLE
+11:11:05 jump=-3.71 g state=IDLE
+11:11:14 jump=-4.07 g state=IDLE
+11:11:51 jump=-6.83 g state=IDLE
+11:11:52 jump=+3.15 g state=IDLE
+11:11:58 jump=+13.98 g state=IDLE
+11:12:06 jump=-21.39 g state=IDLE
+11:12:14 jump=+11.88 g state=IDLE
+11:12:18 jump=-8.78 g state=IDLE
+11:13:23 jump=+3.31 g state=IDLE
+11:14:34 jump=-3.16 g state=IDLE
+11:14:46 jump=+3.66 g state=IDLE
+11:14:50 jump=-5.03 g state=IDLE
+11:18:28 jump=+11.31 g state=IDLE
+11:18:32 jump=-4.95 g state=IDLE
+11:19:45 jump=+9.78 g state=IDLE
+11:19:48 jump=-12.19 g state=IDLE
+11:20:43 jump=-3.65 g state=IDLE
+11:22:57 jump=-3.49 g state=IDLE
+11:23:42 jump=+8.06 g state=IDLE
+11:23:47 jump=-13.47 g state=IDLE
+11:23:49 jump=+6.88 g state=IDLE
+11:24:46 jump=+3.50 g state=IDLE
+11:24:51 jump=-3.61 g state=IDLE
+11:24:55 jump=-4.34 g state=IDLE
+11:25:02 jump=+3.05 g state=IDLE
+11:25:10 jump=-7.68 g state=IDLE
+11:25:27 jump=-3.14 g state=IDLE
+11:25:33 jump=+4.11 g state=IDLE
+11:25:51 jump=-3.95 g state=IDLE
+11:25:55 jump=+3.40 g state=IDLE
+11:26:07 jump=-4.10 g state=IDLE
+11:26:09 jump=+3.05 g state=IDLE
+11:26:26 jump=-8.30 g state=IDLE
+11:26:30 jump=+3.24 g state=IDLE
+11:26:47 jump=-3.23 g state=IDLE
+11:32:45 jump=+4.25 g state=IDLE
+11:34:43 jump=+3.12 g state=IDLE
+11:35:00 jump=-4.15 g state=IDLE
+11:35:10 jump=-3.37 g state=IDLE
+11:35:33 jump=+3.05 g state=IDLE
+11:35:34 jump=+3.10 g state=IDLE
+11:36:40 jump=+3.15 g state=IDLE
+11:37:53 jump=-3.96 g state=IDLE
+11:38:11 jump=-4.05 g state=IDLE
+11:39:08 jump=-7.84 g state=IDLE
+11:39:28 jump=+4.02 g state=IDLE
+11:39:46 jump=+9.58 g state=IDLE
+11:40:03 jump=-3.19 g state=IDLE
+11:40:07 jump=-5.85 g state=IDLE
+11:41:50 jump=+4.18 g state=IDLE
+11:41:57 jump=-6.18 g state=IDLE
+11:42:02 jump=+7.75 g state=IDLE
+11:42:04 jump=-3.95 g state=IDLE
+11:42:09 jump=+9.07 g state=IDLE
+11:42:16 jump=-8.38 g state=IDLE
+11:42:46 jump=+11.98 g state=IDLE
+11:42:49 jump=+8.19 g state=IDLE
+11:43:20 jump=-3.21 g state=IDLE
+11:43:34 jump=-10.41 g state=IDLE
+11:43:38 jump=+3.36 g state=IDLE
+11:44:22 jump=-8.50 g state=IDLE
+11:44:24 jump=-5.41 g state=IDLE
+11:44:36 jump=-4.26 g state=IDLE
+11:44:48 jump=+10.85 g state=IDLE
+11:44:51 jump=-4.60 g state=IDLE
+11:44:56 jump=+3.74 g state=IDLE
+11:45:00 jump=-4.31 g state=IDLE
+11:45:09 jump=+12.93 g state=IDLE
+11:45:13 jump=-11.81 g state=IDLE
+11:47:09 jump=+3.63 g state=IDLE
+11:47:14 jump=-4.58 g state=IDLE
+11:47:44 jump=-5.35 g state=IDLE
+11:48:06 jump=+3.34 g state=IDLE
+
+Summary
+-------
+completed visits : 51
+mean stay: 20.1 s
+longest  : 193.1 s
+highest  : 236.76 g
+timeline plot written to signal_timeline.svg

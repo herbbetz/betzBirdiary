@@ -1,7 +1,8 @@
 [Unit]
 Description=Birds Startup Script
-After=network-online.target
-Wants=network-online.target
+# Wait until the network is technically "up" and NTP synced (NTP timeout in systemd-time-wait-sync.service)
+After=network-online.target time-sync.target
+Wants=network-online.target time-sync.target
 
 [Service]
 # oneshot instead of simple: dependant script 'hxFiBird.service' waits until startup.sh (FIFO setup) has finished

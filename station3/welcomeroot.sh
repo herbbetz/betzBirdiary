@@ -20,7 +20,7 @@ echo "| > /etc/logrotate.d/birdlogrotate"
 echo "| > /etc/sudoers (sudo visudo -> passwordless sudo)"
 echo "|"
 echo "| > empty __init__.py in station3/ of no use yet"
-echo "|    set PYTHONPATH in startup1stage.sh or bird-startup.service"
+echo "|    set PYTHONPATH in startup1stage.sh/birdLateNet.sh or bird-startup.service"
 echo "|    and in /etc/environment for root and pi, or in .bashrc"
 echo " ----------------------------------------"
 echo

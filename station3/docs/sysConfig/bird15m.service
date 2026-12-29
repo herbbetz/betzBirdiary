@@ -1,8 +1,8 @@
 [Unit]
 Description=Bird Station Monitoring and Control
-# Wait until the network is technically "up"
-After=network-online.target
-Wants=network-online.target
+# Wait until the network is technically "up" and NTP synced (NTP timeout in systemd-time-wait-sync.service)
+After=network-online.target time-sync.target
+Wants=network-online.target time-sync.target
 
 [Service]
 Type=oneshot
