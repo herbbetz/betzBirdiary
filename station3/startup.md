@@ -15,4 +15,4 @@ After=network-online.target time-sync.target
 Wants=network-online.target time-sync.target
 ```
 - Die `Pythonpath=/home/pi/station3`Variable muss in mehreren Startup Shell Scripts gesetzt werden. Sie wurde nicht in `bird-startup.service`, sondern in `startup1stage.sh` und `startLateNet.sh` exportiert. See [pythonpath.md](docs/pythonpath.md).
-- Das `Install Script aus dem Archiv station3.tar.gz` muss all diese Bedingungen ebenfalls herstellen (Todo 12/2026).
+- `sysConfig/setup_system.sh (Install Script für stat3.tar.gz)` muss all diese Bedingungen ebenfalls herstellen.

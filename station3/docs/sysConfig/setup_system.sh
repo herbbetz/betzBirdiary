@@ -60,6 +60,17 @@ for unit in "${ALL_UNITS[@]}"; do
     fi
 done
 
+# NTP: systemd-timesyncd syncs the clock, time-wait-sync holds back time-sync.target until it has
+WAIT_DROPIN_DIR="/etc/systemd/system/systemd-time-wait-sync.service.d"
+mkdir -p "$WAIT_DROPIN_DIR"
+# give up after 90s without internet (hotspot), so the station still starts
+printf '[Service]\nTimeoutStartSec=90\n' > "$WAIT_DROPIN_DIR/timeout.conf"
+if timedatectl set-ntp true && systemctl enable systemd-time-wait-sync.service; then
+    echo "[SUCCESS] NTP sync and time-wait-sync enabled."
+else
+    echo "[ERROR] NTP setup failed, is systemd-timesyncd installed?" >&2
+fi
+
 # Reload systemd BEFORE enabling/starting units so it recognizes the new files
 systemctl daemon-reload
 

@@ -9,10 +9,10 @@ from sharedBird import prev_month
 
 # Global API endpoint and state variables
 BASE_URL = "https://wiediversistmeingarten.org/api/movement/"
-month_back = 3
+month_back = 6
 
 # Frequent bird labels filter
-FREQUENT_BIRDS = {"KEIN_VOGEL", "Haussperling", "Feldsperling", "Gimpel", "Blaumeise", "Kohlmeise", "Rotkehlchen", "Buchfink", "Gruenfink", "Kleiber", "Ringeltaube"}
+FREQUENT_BIRDS = {"KEIN_VOGEL", "Haussperling", "Feldsperling", "Gimpel", "Blaumeise", "Kohlmeise", "Rotkehlchen", "Buchfink", "Gruenfink", "Kleiber", "Ringeltaube", "Tuerkentaube"}
 
 # Persistent session pool configuration
 session = requests.Session()
